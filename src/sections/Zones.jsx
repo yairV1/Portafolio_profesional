@@ -43,7 +43,7 @@ export function Z01() {
             Credencial de acceso
           </motion.p>
 
-          <h1 aria-label={identity.nombre}>
+          <h1 aria-label={`${identity.nombre} ${identity.apellido}`}>
             {letters.map((c, i) => (
               <motion.span
                 key={i}
@@ -56,6 +56,11 @@ export function Z01() {
                 {c}
               </motion.span>
             ))}
+            <motion.span className="hero-surname" aria-hidden="true"
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.55 }}
+            >{identity.apellido}</motion.span>
           </h1>
 
           <motion.div
@@ -82,12 +87,10 @@ export function Z01() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           >
-            <a className="btn btn-solid" href="#z04" data-cursor>
-              Ver expedientes
-            </a>
-            <a className="btn btn-ghost" href="#z02" data-cursor>
-              Sobre mí
-            </a>
+            <Link className="btn btn-solid" to="/expedientes" data-cursor>
+              Ver expedientes <span aria-hidden="true">↗</span>
+            </Link>
+            <a className="btn btn-ghost" href="#z06" data-cursor>Contacto</a>
           </motion.div>
 
           <motion.div
@@ -191,7 +194,7 @@ export function Z03() {
 }
 
 /* ================= Z-04 EXPEDIENTES ================= */
-export function FileCard({ p, onOpen }) {
+export function FileCard({ p, onOpen, featured = false }) {
   // si la captura no existe (o falla al cargar) queda el degradado de `tono`
   const [imgFailed, setImgFailed] = useState(false)
   return (
@@ -223,8 +226,10 @@ export function FileCard({ p, onOpen }) {
         </div>
       </div>
       <div className="file-body">
+        <p className="file-category">{p.categoria}</p>
         <h3>{p.nombre}</h3>
         <p>{p.resumen}</p>
+        {featured && p.resultado && <p className="file-result">{p.resultado}</p>}
         <div className="file-tags">
           {p.stack.map((s) => (
             <span key={s}>{s}</span>
@@ -244,29 +249,23 @@ export function Z04() {
     <section id="z04" className="zone">
       <div className="zone-inner">
         <Reveal from="mask">
-          <Tag i={3} />
-          <h2 className="zt">Proyectos <em>destacados</em></h2>
+          <div className="projects-heading">
+            <h2 className="zt">Proyectos <em>destacados</em></h2>
+            <Link to="/expedientes" className="btn btn-ghost" data-cursor>
+              Ver los {expedientes.length} proyectos <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </Reveal>
 
         <div className="file-grid">
           {destacados.map((p, i) => (
             <Reveal key={p.slug} from={i % 2 ? 'right' : 'left'} delay={i * 0.08}>
               <Link to={`/expedientes?p=${p.slug}`} className="file-link">
-                <FileCard p={p} />
+                <FileCard p={p} featured />
               </Link>
             </Reveal>
           ))}
         </div>
-
-        <Reveal from="up" delay={0.1}>
-          <Link to="/expedientes" className="reader" data-cursor>
-            <span className="reader-line" />
-            <div>
-              <h3>Archivo de proyectos</h3>
-            </div>
-            <span className="btn btn-solid">Ver todos →</span>
-          </Link>
-        </Reveal>
       </div>
     </section>
   )

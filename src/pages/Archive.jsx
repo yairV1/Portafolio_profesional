@@ -6,12 +6,13 @@ import { FileCard } from '../sections/Zones'
 import { expedientes } from '../data/content'
 
 const hasLink = (url) => Boolean(url) && url !== '#'
+const normalizeSearch = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
 export default function Archive() {
   const [q, setQ] = useState('')
   const [cat, setCat] = useState('Todos')
-  const [open, setOpen] = useState(null)
   const [searchParams, setSearchParams] = useSearchParams()
+  const open = expedientes.find((p) => p.slug === searchParams.get('p'))
   const dialogRef = useRef(null)
   const searchRef = useRef(null)
   const reduce = useReducedMotion()
@@ -19,29 +20,17 @@ export default function Archive() {
   const cats = useMemo(() => ['Todos', ...new Set(expedientes.map((p) => p.categoria))], [])
 
   const list = useMemo(() => {
-    const t = q.trim().toLowerCase()
+    const terms = normalizeSearch(q).trim().split(/\s+/).filter(Boolean)
     return expedientes.filter((p) => {
-      const okCat = cat === 'Todos' || p.categoria === cat
-      const okQ =
-        !t ||
-        p.nombre.toLowerCase().includes(t) ||
-        p.resumen.toLowerCase().includes(t) ||
-        p.stack.join(' ').toLowerCase().includes(t)
-      return okCat && okQ
+      if (cat !== 'Todos' && p.categoria !== cat) return false
+      const content = normalizeSearch([p.nombre, p.categoria, p.resumen, p.resultado, ...p.stack].join(' '))
+      return terms.every((term) => content.includes(term))
     })
   }, [q, cat])
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
-
-  // deep-link desde las tarjetas destacadas de la home (/expedientes?p=slug):
-  // abre directo el expediente correspondiente en vez de dejar que el
-  // visitante lo busque de nuevo en la grilla completa
-  useEffect(() => {
-    const slug = searchParams.get('p')
-    setOpen(expedientes.find((p) => p.slug === slug) ?? null)
-  }, [searchParams])
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current
@@ -59,13 +48,11 @@ export default function Archive() {
     }
   }, [open])
 
-  function closeSheet() {
-    setOpen(null)
-    if (searchParams.has('p')) {
-      const params = new URLSearchParams(searchParams)
-      params.delete('p')
-      setSearchParams(params, { replace: true })
-    }
+  function selectProject(project) {
+    const params = new URLSearchParams(searchParams)
+    if (project) params.set('p', project.slug)
+    else params.delete('p')
+    setSearchParams(params, { replace: true })
   }
 
   return (
@@ -84,8 +71,12 @@ export default function Archive() {
 
       <div className="filters">
         <div className="search">
-          <span>BUSCAR</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
           <input
+            type="search"
             ref={searchRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -110,12 +101,19 @@ export default function Archive() {
         <div className="archive-grid">
           {list.map((p, i) => (
             <Reveal key={p.slug} from="up" delay={Math.min(i, 6) * 0.06}>
-              <FileCard p={p} onOpen={() => setOpen(p)} />
+              <FileCard p={p} onOpen={() => selectProject(p)} />
             </Reveal>
           ))}
         </div>
       ) : (
-        <p className="empty">Sin resultados para esa búsqueda</p>
+        <div className="empty">
+          <p>Sin resultados para esa búsqueda</p>
+          <button className="btn btn-ghost" onClick={() => {
+            setQ('')
+            setCat('Todos')
+            searchRef.current?.focus()
+          }}>Limpiar filtros</button>
+        </div>
       )}
 
       {open && (
@@ -125,10 +123,10 @@ export default function Archive() {
           aria-labelledby="project-sheet-title"
           onCancel={(event) => {
             event.preventDefault()
-            closeSheet()
+            selectProject(null)
           }}
           onClick={(event) => {
-            if (event.target === event.currentTarget) closeSheet()
+            if (event.target === event.currentTarget) selectProject(null)
           }}
         >
           <motion.div
@@ -138,7 +136,7 @@ export default function Archive() {
             animate={{ y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <button className="sheet-close" onClick={closeSheet} aria-label="Cerrar">
+            <button className="sheet-close" onClick={() => selectProject(null)} aria-label="Cerrar">
               ✕
             </button>
             <span className="zone-tag">
@@ -148,7 +146,12 @@ export default function Archive() {
             <h3 id="project-sheet-title">{open.nombre}</h3>
             <p className="lede">{open.resumen}</p>
 
-            <div className="file-tags" style={{ marginTop: 18 }}>
+            {open.imagen && (
+              <img key={open.slug} className="sheet-preview" src={open.imagen} alt={`Captura de pantalla de ${open.nombre}`}
+                onError={(event) => { event.currentTarget.hidden = true }} />
+            )}
+
+            <div className="file-tags sheet-tags">
               {open.stack.map((s) => (
                 <span key={s}>{s}</span>
               ))}
