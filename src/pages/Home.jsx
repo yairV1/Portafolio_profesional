@@ -28,8 +28,8 @@ export default function Home() {
         </Stage3D>
         <Z03 />
         <ScrollStatement
-          text="A partir de ahora vas a ver todos los proyectos que construí."
-          highlight={[7, 8, 9]}
+          text="Del diseño al código."
+          highlight={[2, 3]}
         />
         <Z04 />
         <Z05 />

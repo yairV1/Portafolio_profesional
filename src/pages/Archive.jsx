@@ -79,9 +79,7 @@ export default function Archive() {
           <i />
           <b>ARCHIVO</b> Expedientes completos
         </span>
-        <h2 className="zt">
-          Todo lo que he <em>construido</em>
-        </h2>
+        <h1 className="zt">Archivo de <em>proyectos</em></h1>
       </Reveal>
 
       <div className="filters">
@@ -160,6 +158,13 @@ export default function Archive() {
               <div className="sheet-problema">
                 <h5>Problema</h5>
                 <p>{open.problema}</p>
+              </div>
+            )}
+
+            {open.resultado && (
+              <div className="sheet-problema">
+                <h5>Qué permite hacer</h5>
+                <p>{open.resultado}</p>
               </div>
             )}
 

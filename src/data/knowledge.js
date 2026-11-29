@@ -15,6 +15,7 @@ export function buildKnowledge() {
         `- ${p.nombre} (${p.anio}, ${p.estado === 'live' ? 'en producción' : 'archivado'}, ${p.categoria}): ${p.resumen}`,
         `  Stack: ${p.stack.join(', ')}.`,
         p.problema && `  Problema: ${p.problema}`,
+        p.resultado && `  Resultado: ${p.resultado}`,
         `  Arquitectura: ${p.arquitectura.join('; ')}.`,
         `  Aprendizajes: ${p.aprendizajes.join('; ')}.`,
         enlaces.length ? `  Enlaces: ${enlaces.join(' · ')}.` : '  Sin demo ni código públicos.',
@@ -30,7 +31,7 @@ Datos: ${perfil.stats.map((s) => `${s.n} ${s.l.toLowerCase()}`).join(', ')}.
 
 Stack principal: ${identity.stackHero.join(', ')}.
 Capacidades:
-${capacidades.map((c) => `- ${c.titulo} (nivel ${c.nivel}/100): ${c.items.join(', ')}`).join('\n')}
+${capacidades.map((c) => `- ${c.titulo}: ${c.items.join(', ')}. ${c.ejemplo}`).join('\n')}
 
 Proyectos:
 ${proyectos}
