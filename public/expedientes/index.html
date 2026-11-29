@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expedientes del portafolio</title>
+    <script>
+      const previous = new URL(window.location.href)
+      const target = new URL(previous.pathname.replace(/\/expedientes\/?$/, '/'), previous)
+      target.hash = '/expedientes' + previous.search
+      window.location.replace(target)
+    </script>
+  </head>
+  <body>
+    <a href="../#/expedientes">Abrir expedientes</a>
+  </body>
+</html>

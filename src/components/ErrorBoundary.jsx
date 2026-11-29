@@ -14,6 +14,6 @@ export default class ErrorBoundary extends Component {
   }
 
   render() {
-    return this.state.hasError ? null : this.props.children
+    return this.state.hasError ? (this.props.fallback ?? null) : this.props.children
   }
 }

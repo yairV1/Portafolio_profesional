@@ -18,7 +18,7 @@ export const identity = {
     'Construyo productos digitales rápidos, escalables y cuidados al detalle. Me interesa el punto exacto donde el código limpio y el buen diseño se encuentran.',
   disponible: 'Disponible para proyectos',
   cv: '#', // ruta a tu CV en /public, ej: '/cv-yair.pdf' — mientras valga '#' el botón de descarga se oculta
-  foto: `${BASE}foto.png`,
+  foto: `${BASE}foto.webp`,
   stackHero: ['React', 'TypeScript', 'Laravel', 'Node.js', 'MySQL', 'Three.js'],
 }
 
@@ -71,7 +71,7 @@ export const expedientes = [
     imagen: `${BASE}proyectos/sistema-escolar.webp`,
     tono: ['#3B1D8F', '#7C3AED'],
     demo: '#',
-    repo: '#',
+    repo: 'https://github.com/yairV1/sistema-escolar',
     arquitectura: [
       'Backend monolítico en Laravel con capas de servicio',
       'Autenticación por roles y permisos granulares',
@@ -157,8 +157,8 @@ export const expedientes = [
     stack: ['React', 'Three.js', 'GSAP'],
     imagen: '',
     tono: ['#1B1140', '#C4B5FD'],
-    demo: '#',
-    repo: '#',
+    demo: 'https://yairv1.github.io/Portafolio_profesional/',
+    repo: 'https://github.com/yairV1/Portafolio_profesional',
     arquitectura: [
       'Física de cuerpo rígido con Rapier para el carné',
       'Scroll suavizado con Lenis sincronizado con GSAP',
