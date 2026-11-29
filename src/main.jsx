@@ -10,7 +10,7 @@ import './styles/app.css'
 // para que, en un cambio de hash sin recarga, corra antes que su listener.
 function rewriteAnchorHash() {
   const anchor = window.location.hash.match(/^#([\w-]+)$/)?.[1]
-  if (anchor) window.history.replaceState(null, '', `#/?z=${anchor}`)
+  if (anchor && /^z0[1-6]$/.test(anchor)) window.history.replaceState(null, '', `#/?z=${anchor}`)
 }
 rewriteAnchorHash()
 window.addEventListener('hashchange', rewriteAnchorHash)

@@ -1,6 +1,6 @@
-import { useMemo, useState, useEffect } from 'react'
+import { useMemo, useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import Reveal from '../components/Reveal'
 import { FileCard } from '../sections/Zones'
 import { expedientes } from '../data/content'
@@ -11,7 +11,10 @@ export default function Archive() {
   const [q, setQ] = useState('')
   const [cat, setCat] = useState('Todos')
   const [open, setOpen] = useState(null)
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const dialogRef = useRef(null)
+  const searchRef = useRef(null)
+  const reduce = useReducedMotion()
 
   const cats = useMemo(() => ['Todos', ...new Set(expedientes.map((p) => p.categoria))], [])
 
@@ -37,16 +40,33 @@ export default function Archive() {
   // visitante lo busque de nuevo en la grilla completa
   useEffect(() => {
     const slug = searchParams.get('p')
-    if (!slug) return
-    const match = expedientes.find((p) => p.slug === slug)
-    if (match) setOpen(match)
+    setOpen(expedientes.find((p) => p.slug === slug) ?? null)
   }, [searchParams])
 
-  useEffect(() => {
-    const esc = (e) => e.key === 'Escape' && setOpen(null)
-    window.addEventListener('keydown', esc)
-    return () => window.removeEventListener('keydown', esc)
-  }, [])
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    const previousFocus = document.activeElement
+    dialog.showModal()
+    dialog.querySelector('.sheet-close')?.focus({ preventScroll: true })
+    return () => {
+      dialog.close()
+      if (previousFocus instanceof HTMLElement && previousFocus !== document.body && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true })
+      } else {
+        searchRef.current?.focus({ preventScroll: true })
+      }
+    }
+  }, [open])
+
+  function closeSheet() {
+    setOpen(null)
+    if (searchParams.has('p')) {
+      const params = new URLSearchParams(searchParams)
+      params.delete('p')
+      setSearchParams(params, { replace: true })
+    }
+  }
 
   return (
     <div className="archive">
@@ -68,6 +88,7 @@ export default function Archive() {
         <div className="search">
           <span>BUSCAR</span>
           <input
+            ref={searchRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Nombre, tecnología o descripción..."
@@ -76,14 +97,14 @@ export default function Archive() {
         </div>
         <div className="chips">
           {cats.map((c) => (
-            <button key={c} className={`chip${cat === c ? ' on' : ''}`} onClick={() => setCat(c)} data-cursor>
+            <button key={c} className={`chip${cat === c ? ' on' : ''}`} onClick={() => setCat(c)} aria-pressed={cat === c} data-cursor>
               {c}
             </button>
           ))}
         </div>
       </div>
 
-      <p className="count">
+      <p className="count" role="status">
         {list.length} {list.length === 1 ? 'expediente' : 'expedientes'}
       </p>
 
@@ -99,86 +120,85 @@ export default function Archive() {
         <p className="empty">Sin resultados para esa búsqueda</p>
       )}
 
-      <AnimatePresence>
-        {open && (
+      {open && (
+        <dialog
+          ref={dialogRef}
+          className="sheet"
+          aria-labelledby="project-sheet-title"
+          onCancel={(event) => {
+            event.preventDefault()
+            closeSheet()
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeSheet()
+          }}
+        >
           <motion.div
-            className="sheet"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            className="sheet-body"
+            data-lenis-prevent
+            initial={reduce ? false : { y: '100%' }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="sheet-bg" onClick={() => setOpen(null)} />
-            <motion.div
-              className="sheet-body"
-              data-lenis-prevent
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '100%' }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              role="dialog"
-              aria-label={open.nombre}
-            >
-              <button className="sheet-close" onClick={() => setOpen(null)} aria-label="Cerrar">
-                ✕
-              </button>
-              <span className="zone-tag">
-                <i />
-                <b>{open.anio}</b> {open.categoria}
-              </span>
-              <h3>{open.nombre}</h3>
-              <p className="lede">{open.resumen}</p>
+            <button className="sheet-close" onClick={closeSheet} aria-label="Cerrar">
+              ✕
+            </button>
+            <span className="zone-tag">
+              <i />
+              <b>{open.anio}</b> {open.categoria}
+            </span>
+            <h3 id="project-sheet-title">{open.nombre}</h3>
+            <p className="lede">{open.resumen}</p>
 
-              <div className="file-tags" style={{ marginTop: 18 }}>
-                {open.stack.map((s) => (
-                  <span key={s}>{s}</span>
-                ))}
+            <div className="file-tags" style={{ marginTop: 18 }}>
+              {open.stack.map((s) => (
+                <span key={s}>{s}</span>
+              ))}
+            </div>
+
+            {open.problema && (
+              <div className="sheet-problema">
+                <h5>Problema</h5>
+                <p>{open.problema}</p>
               </div>
+            )}
 
-              {open.problema && (
-                <div className="sheet-problema">
-                  <h5>Problema</h5>
-                  <p>{open.problema}</p>
-                </div>
-              )}
-
-              <div className="sheet-cols">
-                <div>
-                  <h5>Arquitectura</h5>
-                  <ul>
-                    {open.arquitectura.map((a) => (
-                      <li key={a}>{a}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h5>Aprendizajes</h5>
-                  <ul>
-                    {open.aprendizajes.map((a) => (
-                      <li key={a}>{a}</li>
-                    ))}
-                  </ul>
-                </div>
+            <div className="sheet-cols">
+              <div>
+                <h5>Arquitectura</h5>
+                <ul>
+                  {open.arquitectura.map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
               </div>
+              <div>
+                <h5>Aprendizajes</h5>
+                <ul>
+                  {open.aprendizajes.map((a) => (
+                    <li key={a}>{a}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
 
-              {(hasLink(open.demo) || hasLink(open.repo)) && (
-                <div className="sheet-links">
-                  {hasLink(open.demo) && (
-                    <a className="btn btn-solid" href={open.demo} target="_blank" rel="noreferrer" data-cursor>
-                      Ver demo ↗
-                    </a>
-                  )}
-                  {hasLink(open.repo) && (
-                    <a className="btn btn-ghost" href={open.repo} target="_blank" rel="noreferrer" data-cursor>
-                      Código en GitHub
-                    </a>
-                  )}
-                </div>
-              )}
-            </motion.div>
+            {(hasLink(open.demo) || hasLink(open.repo)) && (
+              <div className="sheet-links">
+                {hasLink(open.demo) && (
+                  <a className="btn btn-solid" href={open.demo} target="_blank" rel="noreferrer" data-cursor>
+                    Ver demo ↗
+                  </a>
+                )}
+                {hasLink(open.repo) && (
+                  <a className="btn btn-ghost" href={open.repo} target="_blank" rel="noreferrer" data-cursor>
+                    Código en GitHub
+                  </a>
+                )}
+              </div>
+            )}
           </motion.div>
-        )}
-      </AnimatePresence>
+        </dialog>
+      )}
     </div>
   )
 }

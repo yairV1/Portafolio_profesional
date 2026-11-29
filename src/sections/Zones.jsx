@@ -335,9 +335,13 @@ export function Z06() {
 
     setEstado('enviando')
     try {
-      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: f })
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: f,
+        signal: AbortSignal.timeout(15000),
+      })
       const data = await res.json()
-      if (data.success) {
+      if (res.ok && data.success) {
         setEstado('ok')
         form.reset()
         nyxSay({ mood: 'celebrando', text: '¡Mensaje enviado! 🎉 Yair te responde pronto, normalmente el mismo día.' })
@@ -434,7 +438,7 @@ export function Z06() {
             >
               {estado === 'enviando' ? 'Enviando…' : 'Enviar solicitud'}
             </button>
-            <p className="note">
+            <p className="note" role="status">
               {estado === 'ok' && 'Mensaje enviado. Te responderé pronto — gracias por escribir.'}
               {estado === 'error' && 'Algo falló al enviar. Escríbeme directo al email de arriba, por favor.'}
             </p>

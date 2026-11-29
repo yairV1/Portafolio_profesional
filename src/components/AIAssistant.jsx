@@ -476,7 +476,7 @@ export default function AIAssistant() {
                 </span>
               </span>
               <span className="ai-head-actions">
-                <button type="button" onClick={resetChat} aria-label="Nueva conversación" title="Nueva conversación">
+                <button type="button" onClick={resetChat} disabled={loading} aria-label="Nueva conversación" title="Nueva conversación">
                   ↺
                 </button>
                 <button

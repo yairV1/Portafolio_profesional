@@ -70,7 +70,17 @@ function Rig({ cameraZ }) {
   return null
 }
 
-export default function Scene3D({ wrapRef, onReady }) {
+function SceneLifecycle({ onReady, onUnavailable }) {
+  const canvas = useThree((state) => state.gl.domElement)
+  useEffect(() => {
+    canvas.addEventListener('webglcontextlost', onUnavailable)
+    onReady()
+    return () => canvas.removeEventListener('webglcontextlost', onUnavailable)
+  }, [canvas, onReady, onUnavailable])
+  return null
+}
+
+export default function Scene3D({ wrapRef, onReady, onUnavailable }) {
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const [layout, setLayout] = useState(null)
   const [flipTrigger, setFlipTrigger] = useState(0)
@@ -150,11 +160,9 @@ export default function Scene3D({ wrapRef, onReady }) {
       dpr={[1, 1.5]}
       camera={{ fov: FOV, position: [0, 0, layout.cameraZ] }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      onCreated={(state) => {
-        state.setEvents({ compute: computePointer })
-        onReady?.()
-      }}
+      onCreated={(state) => state.setEvents({ compute: computePointer })}
     >
+      <SceneLifecycle onReady={onReady} onUnavailable={onUnavailable} />
       <Rig cameraZ={layout.cameraZ} />
       <ambientLight intensity={0.75} />
 
