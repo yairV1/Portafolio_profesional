@@ -77,20 +77,24 @@ export default function Checkpoints() {
           >
             <span className="cp-core" />
             <span className="cp-text">
-              {z.code} · {z.name}
+              {z.name}
             </span>
           </a>
         ))}
       </nav>
 
-      <div className="mobile-nav" aria-hidden="true">
-        <span className="mobile-nav-label">
-          {activeZone.code} · {activeZone.name}
-        </span>
-        <div className="mobile-nav-track">
+      <nav className="mobile-nav" aria-label="Navegación del portafolio">
+        <div className="mobile-nav-row">
+          <span className="mobile-nav-label">{activeZone.name}</span>
+          <div className="mobile-nav-links">
+            <a href="#z04" aria-current={active === 'z04' ? 'location' : undefined}>Proyectos</a>
+            <a href="#z06" aria-current={active === 'z06' ? 'location' : undefined}>Contacto</a>
+          </div>
+        </div>
+        <div className="mobile-nav-track" aria-hidden="true">
           <div className="mobile-nav-fill" style={{ width: `${progress * 100}%` }} />
         </div>
-      </div>
+      </nav>
     </>
   )
 }

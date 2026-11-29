@@ -167,9 +167,6 @@ export function Z03() {
           <h2 className="zt">
             Lo que puedo <em>construir</em>
           </h2>
-          <p className="lede">
-            Seis áreas, un mismo criterio: entender el problema antes de escribir la primera línea.
-          </p>
         </Reveal>
 
         <div className="cap-list">
@@ -177,24 +174,8 @@ export function Z03() {
             <Reveal key={c.titulo} from="up" delay={i * 0.06}>
               <div className="cap-row" data-cursor>
                 <span className="cap-scan" aria-hidden="true" />
-                <span className="cap-watermark" aria-hidden="true">
-                  {c.titulo}
-                </span>
-                <div className="cap-row-top">
-                  <div className="cap-row-id">
-                    <span className="cap-idx">{`C.0${i + 1}`}</span>
-                    <h3>{c.titulo}</h3>
-                  </div>
-                  <div className="lvl">
-                    <motion.b
-                      style={{ transformOrigin: 'left' }}
-                      initial={{ scaleX: 0 }}
-                      whileInView={{ scaleX: c.nivel / 100 }}
-                      viewport={{ once: true, margin: '-10% 0px -10% 0px' }}
-                      transition={{ duration: 1.1, delay: 0.15 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                    />
-                  </div>
-                </div>
+                <h3>{c.titulo}</h3>
+                <p className="cap-example">{c.ejemplo}</p>
                 <ul>
                   {c.items.map((it) => (
                     <li key={it}>{it}</li>
@@ -228,8 +209,11 @@ export function FileCard({ p, onOpen }) {
         ) : (
           <div
             className="sheen"
+            aria-hidden="true"
             style={{ background: `linear-gradient(135deg, ${p.tono[0]}, ${p.tono[1]})` }}
-          />
+          >
+            <span className="file-cover-name">{p.nombre}</span>
+          </div>
         )}
         <div className="file-meta">
           <span className={`st ${p.estado === 'live' ? 'live' : 'arch'}`}>
@@ -261,9 +245,7 @@ export function Z04() {
       <div className="zone-inner">
         <Reveal from="mask">
           <Tag i={3} />
-          <p className="z5-intro">
-            <em>Proyectos y aplicaciones</em> construidos en el camino.
-          </p>
+          <h2 className="zt">Proyectos <em>destacados</em></h2>
         </Reveal>
 
         <div className="file-grid">
@@ -280,10 +262,9 @@ export function Z04() {
           <Link to="/expedientes" className="reader" data-cursor>
             <span className="reader-line" />
             <div>
-              <small>Lector de credencial</small>
-              <h3>Explorar todos mis proyectos</h3>
+              <h3>Archivo de proyectos</h3>
             </div>
-            <span className="btn btn-solid">Pasar la credencial →</span>
+            <span className="btn btn-solid">Ver todos →</span>
           </Link>
         </Reveal>
       </div>
@@ -362,7 +343,7 @@ export function Z06() {
           <Reveal from="mask">
             <Tag i={5} />
             <h2 className="zt">
-              Solicitar <em>acceso</em>
+              <em>Contacto</em>
             </h2>
             <p className="lede">
               ¿Un proyecto, una idea o solo saludar? Escríbeme y respondo — normalmente el mismo día.
@@ -436,7 +417,7 @@ export function Z06() {
               style={{ justifyContent: 'center' }}
               data-cursor
             >
-              {estado === 'enviando' ? 'Enviando…' : 'Enviar solicitud'}
+              {estado === 'enviando' ? 'Enviando…' : 'Enviar mensaje'}
             </button>
             <p className="note" role="status">
               {estado === 'ok' && 'Mensaje enviado. Te responderé pronto — gracias por escribir.'}

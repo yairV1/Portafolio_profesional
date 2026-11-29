@@ -46,12 +46,12 @@ export const perfil = {
 }
 
 export const capacidades = [
-  { titulo: 'Frontend', nivel: 92, items: ['React', 'Interfaces responsive', 'Componentes reutilizables', 'TypeScript', 'Consumo de APIs'] },
-  { titulo: 'Backend', nivel: 85, items: ['Laravel', 'Roles y permisos', 'APIs REST', 'Node.js', 'Lógica de negocio en servidor'] },
-  { titulo: 'Datos', nivel: 80, items: ['MySQL', 'Modelado relacional', 'Consultas optimizadas', 'PostgreSQL'] },
-  { titulo: 'Infraestructura', nivel: 70, items: ['Git', 'Despliegues en Vercel', 'Docker', 'Integración continua'] },
-  { titulo: 'Interfaz', nivel: 78, items: ['Figma', 'Diseño responsive', 'Accesibilidad', 'Prototipado UI/UX'] },
-  { titulo: 'Movimiento', nivel: 74, items: ['GSAP', 'Animaciones de scroll', 'Three.js', 'Framer Motion'] },
+  { titulo: 'Frontend', nivel: 92, ejemplo: 'Construí este portafolio con React y una interfaz adaptable a pantallas pequeñas.', items: ['React', 'Interfaces responsive', 'Componentes reutilizables', 'TypeScript', 'Consumo de APIs'] },
+  { titulo: 'Backend', nivel: 85, ejemplo: 'En Sistema Escolar trabajé con roles y permisos para separar los accesos de cada usuario.', items: ['Laravel', 'Roles y permisos', 'APIs REST', 'Node.js', 'Lógica de negocio en servidor'] },
+  { titulo: 'Datos', nivel: 80, ejemplo: 'En VetWilling relacioné pacientes, citas e historiales clínicos.', items: ['MySQL', 'Modelado relacional', 'Consultas optimizadas', 'PostgreSQL'] },
+  { titulo: 'Infraestructura', nivel: 70, ejemplo: 'Este portafolio ejecuta pruebas y compila antes de publicar en GitHub Pages.', items: ['Git', 'Despliegues en Vercel', 'Docker', 'Integración continua'] },
+  { titulo: 'Interfaz', nivel: 78, ejemplo: 'En el archivo diseñé filtros y fichas para facilitar la exploración de proyectos.', items: ['Figma', 'Diseño responsive', 'Accesibilidad', 'Prototipado UI/UX'] },
+  { titulo: 'Movimiento', nivel: 74, ejemplo: 'En este portafolio usé Three.js para la credencial y GSAP para coordinar animaciones con el desplazamiento.', items: ['GSAP', 'Animaciones de scroll', 'Three.js', 'Framer Motion'] },
 ]
 
 /* Los 3 primeros aparecen destacados en la home. Todos aparecen en /expedientes.
@@ -67,6 +67,7 @@ export const expedientes = [
     resumen: 'Gestión académica completa con roles, evaluaciones, asistencia y reportes en tiempo real.',
     problema:
       'La institución llevaba evaluaciones, asistencia y reportes en sistemas o planillas desconectadas entre sí, sin un control de acceso claro según el rol de cada usuario (docente, administrativo, directivo).',
+    resultado: 'Cada rol puede consultar sus evaluaciones, asistencia y reportes desde la plataforma.',
     stack: ['Laravel', 'MySQL', 'Vue.js'],
     imagen: `${BASE}proyectos/sistema-escolar.webp`,
     tono: ['#3B1D8F', '#7C3AED'],
@@ -92,6 +93,7 @@ export const expedientes = [
     resumen: 'Sistema veterinario para pacientes, citas, historias clínicas e inventario de insumos.',
     problema:
       'La clínica agendaba citas y llevaba el historial clínico de cada paciente por separado, sin control de solapamiento de horarios ni visibilidad del inventario de insumos médicos disponible.',
+    resultado: 'La clínica puede detectar cruces de citas, consultar el historial por paciente y recibir alertas de inventario.',
     stack: ['Laravel', 'MySQL', 'Alpine.js'],
     imagen: `${BASE}proyectos/vetwilling.webp`,
     tono: ['#0E3B4C', '#22D3EE'],
@@ -116,6 +118,7 @@ export const expedientes = [
     resumen: 'Tienda en línea para venta de productos personalizados con configurador de bordado.',
     problema:
       'El negocio vendía productos con bordado personalizado pero no tenía forma de mostrar en línea cómo quedaría cada diseño antes de la compra, ni de centralizar la gestión de pedidos.',
+    resultado: 'El cliente puede previsualizar su personalización y el negocio puede gestionar los pedidos desde un panel.',
     stack: ['PHP', 'MySQL', 'JavaScript'],
     imagen: '',
     tono: ['#4A1060', '#DB2777'],
@@ -137,6 +140,7 @@ export const expedientes = [
     resumen: 'Aplicación de organización personal con recordatorios, etiquetas y estadísticas de hábitos.',
     problema:
       'Las listas de tareas genéricas no mostraban recordatorios programados ni daban ninguna visibilidad sobre el progreso de un hábito a lo largo del tiempo.',
+    resultado: 'Los usuarios pueden programar recordatorios y consultar estadísticas de sus hábitos.',
     stack: ['React', 'Node.js', 'PostgreSQL'],
     imagen: '',
     tono: ['#101A3A', '#8B5CF6'],
@@ -154,6 +158,7 @@ export const expedientes = [
     resumen: 'Experiencia 3D con física real, scroll cinematográfico y un concepto de credencial de acceso.',
     problema:
       'Un portafolio que solo lista tecnologías no demuestra qué tan bien se dominan — necesitaba que la propia interacción (física, render 3D, animación) fuera la prueba de lo que sé construir.',
+    resultado: 'El visitante puede explorar el trabajo por proyecto y usar el sitio con una credencial estática si el navegador no inicia el 3D.',
     stack: ['React', 'Three.js', 'GSAP'],
     imagen: '',
     tono: ['#1B1140', '#C4B5FD'],
