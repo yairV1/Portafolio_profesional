@@ -15,7 +15,7 @@ export const identity = {
   especialidad: 'Full-Stack',
   handle: '@yair.dev',
   descripcion:
-    'Construyo productos digitales rápidos, escalables y cuidados al detalle. Me interesa el punto exacto donde el código limpio y el buen diseño se encuentran.',
+    'Construyo aplicaciones web para resolver problemas de gestión, desde plataformas académicas hasta sistemas de citas e historiales clínicos.',
   disponible: 'Disponible para proyectos',
   cv: '#', // ruta a tu CV en /public, ej: '/cv-yair.pdf' — mientras valga '#' el botón de descarga se oculta
   foto: `${BASE}foto.webp`,
