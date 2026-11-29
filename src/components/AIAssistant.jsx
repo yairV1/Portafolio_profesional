@@ -269,6 +269,7 @@ export default function AIAssistant() {
       pending = setTimeout(() => showTip('archivo'), 1800)
       return () => clearTimeout(pending)
     }
+    zoneRef.current = null
     const els = Object.keys(TIPS)
       .map((id) => document.getElementById(id))
       .filter(Boolean)

@@ -26,7 +26,7 @@ const nombre = identity.nombre
 const hasLink = (url) => Boolean(url) && url !== '#'
 const whatsapp = `https://wa.me/${contacto.telefono.replace(/\D/g, '')}`
 
-const DEFAULT_SUGGESTIONS = ['¿Qué proyectos tiene?', '¿Sabe React?', '¿Cómo lo contacto?', '¿Qué puedes hacer?']
+const DEFAULT_SUGGESTIONS = ['¿Qué proyectos tiene?', '¿Proyectos con Laravel?', '¿Cómo funciona la gestión de citas?', '¿Cómo lo contacto?']
 
 function listaProyectos(lista = expedientes) {
   return lista.map((p) => `• ${p.nombre} (${p.anio}) — ${p.resumen}`).join('\n')
@@ -61,6 +61,7 @@ function aspectoDe(text) {
 
 function respuestaProyecto(p, aspecto) {
   const actions = [{ type: 'route', to: `/expedientes?p=${p.slug}`, label: 'Abrir expediente' }]
+  if (p.evidencia) actions.push({ type: 'route', to: p.evidencia.ruta, label: p.evidencia.etiqueta })
   if (hasLink(p.demo)) actions.push({ type: 'link', href: p.demo, label: 'Ver demo' })
   if (hasLink(p.repo)) actions.push({ type: 'link', href: p.repo, label: 'Código' })
   const suggestions = ['¿Qué problema resolvía?', '¿Cómo está hecho?', '¿Qué aprendió?', '¿Tiene demo?'].filter(
@@ -82,7 +83,9 @@ function respuestaProyecto(p, aspecto) {
       text =
         hasLink(p.demo) || hasLink(p.repo)
           ? `Aquí tienes los enlaces de ${p.nombre} 👇`
-          : `${p.nombre} no tiene demo ni código públicos${p.estado === 'live' ? ' (está en producción para un cliente)' : ''}. En el expediente tienes todo el detalle.`
+          : p.evidencia
+            ? `${p.nombre} no tiene demo pública del sistema. Puedes probar el recorrido de ejemplo aquí 👇`
+            : `${p.nombre} no tiene demo ni código públicos${p.estado === 'live' ? ' (está en producción para un cliente)' : ''}. En el expediente tienes todo el detalle.`
       break
     case 'stack':
       text = `${p.nombre} está hecho con ${p.stack.join(', ')}.`
@@ -204,9 +207,9 @@ const RULES = [
       hasLink(identity.cv)
         ? { text: 'Aquí tienes su CV 👇', mood: 'contento', actions: [{ type: 'link', href: identity.cv, label: 'Descargar CV' }] }
         : {
-            text: `Todavía no subió su CV al sitio, pero te lo manda si se lo pides a ${contacto.email}.`,
+            text: `Puedes consultar su perfil profesional. Para solicitar su CV, escríbele a ${contacto.email}.`,
             mood: 'pensando',
-            actions: [{ type: 'copy', value: contacto.email, label: 'Copiar email' }],
+            actions: [{ type: 'route', to: '/perfil', label: 'Ver perfil profesional' }, { type: 'copy', value: contacto.email, label: 'Copiar email' }],
           },
   },
   {
@@ -322,13 +325,23 @@ export function getLocalReply(userText, ctx = {}) {
 }
 
 function responder(t, ctx) {
+  const project = proyectoNombrado(t)
+  const aspecto = aspectoDe(t)
+  if (project) return respuestaProyecto(project, aspecto)
+  if (hasWord(t, 'gestion de citas', 'agendar una cita', 'agenda veterinaria', 'ejemplo de citas')) {
+    const vet = expedientes.find((p) => p.slug === 'vetwilling')
+    return {
+      ...respuestaProyecto(vet, aspecto),
+      text: 'VetWilling incluye una agenda con detección de horarios ocupados. Puedes probar el flujo con una cita ficticia.',
+    }
+  }
+  const tech = tecnologiaEn(t)
+  if (tech && hasStem(t, 'proyecto')) return respuestaTecnologia(tech, t)
+
   const nav = navegacion(t)
   if (nav) return nav
 
   // un proyecto nombrado, o una pregunta de seguimiento sobre el último
-  const aspecto = aspectoDe(t)
-  const nombrado = proyectoNombrado(t)
-  if (nombrado) return respuestaProyecto(nombrado, aspecto)
   const rule = RULES.find((r) => r.test(t))
   // seguimiento sobre el último proyecto: "cuéntame más de ese", o "¿tiene
   // demo?" cuando la pregunta no encaja en ningún otro tema

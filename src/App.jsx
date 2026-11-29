@@ -5,6 +5,8 @@ import AIAssistant from './components/AIAssistant'
 import ErrorBoundary from './components/ErrorBoundary'
 import Home from './pages/Home'
 import Archive from './pages/Archive'
+import ProjectEvidence from './pages/ProjectEvidence'
+import ProfessionalProfile from './pages/ProfessionalProfile'
 import useSmoothScroll from './lib/useSmoothScroll'
 
 function NotFound() {
@@ -30,6 +32,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/expedientes" element={<Archive />} />
+        <Route path="/proyectos/:slug" element={<ProjectEvidence />} />
+        <Route path="/perfil" element={<ProfessionalProfile />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <ErrorBoundary>

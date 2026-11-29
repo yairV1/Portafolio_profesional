@@ -45,6 +45,18 @@ describe('cerebro local de Nyx', () => {
     expedientes.filter((p) => !p.stack.includes('Laravel')).forEach((p) => expect(r.text).not.toContain(p.nombre))
   })
 
+  it('ofrece evidencias y fichas para consultas guiadas', () => {
+    expect(getLocalReply('muéstrame un proyecto con Laravel').actions).toContainEqual(
+      expect.objectContaining({ to: '/expedientes?p=sistema-escolar' })
+    )
+    expect(getLocalReply('llévame a un ejemplo de gestión de citas').actions).toContainEqual(
+      expect.objectContaining({ to: '/proyectos/vetwilling' })
+    )
+    expect(getLocalReply('cuéntame de Sistema Escolar').actions).toContainEqual(
+      expect.objectContaining({ to: '/proyectos/sistema-escolar' })
+    )
+  })
+
   it('no inventa tecnologías que no están en su stack', () => {
     expect(getLocalReply('sabe angular?').mood).toBe('pensando')
   })
