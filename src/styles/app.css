@@ -598,3 +598,77 @@ html:has(.sheet[open]){overflow:hidden}
   html{scroll-behavior:auto}
   .fog,.beam-cursor{display:none}
 }
+
+.hero-case{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(100%,330px);
+  padding:10px 15px;margin:-20px 0 20px;border:1px solid var(--glass-line);
+  border-radius:var(--r-md);background:rgba(139,92,246,.09);
+}
+.hero-case:hover{border-color:var(--beam-hot)}
+.hero-case small,.hero-case strong{display:block}
+.hero-case small{font-size:12px;color:var(--beam-hot)}
+.hero-case strong{font-size:16px;color:var(--paper)}
+@media (max-width:900px){.hero-case{margin:-8px 0 15px}}
+
+.file-evidence{
+  display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 16px;
+  font-size:12px;color:var(--scanner);
+}
+.file-evidence li{padding:3px 8px;border:1px solid var(--glass-line);border-radius:6px}
+
+.evidence-page{max-width:1050px;margin-inline:auto}
+.evidence-page .back{display:block;width:fit-content;margin-bottom:24px}
+.evidence-page .zt{max-width:24ch}
+.evidence-intro{max-width:62ch;color:var(--dust);margin:22px 0}
+.evidence-figure{margin:32px 0}
+.evidence-figure img{width:100%;border:1px solid var(--glass-line);border-radius:var(--r-lg)}
+.evidence-figure figcaption{font-size:14px;color:var(--dust);margin-top:9px}
+.evidence-section{margin:28px 0;padding-top:24px;border-top:1px solid var(--glass-line)}
+.evidence-section h2,.evidence-demo h2{font-size:clamp(23px,4vw,34px);margin-bottom:12px}
+.evidence-section p,.evidence-steps p,.evidence-demo p{max-width:65ch;color:var(--dust)}
+.evidence-steps{
+  list-style-position:inside;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;margin:22px 0;
+}
+.evidence-steps li{padding:17px;border:1px solid var(--glass-line);border-radius:var(--r-md)}
+.evidence-steps h3{display:inline;font-size:17px}
+.evidence-steps p{margin-top:8px;font-size:14px}
+.evidence-demo{max-width:700px;margin-top:28px;padding:clamp(16px,4vw,32px)}
+.demo-patient,.demo-history{
+  padding:12px;margin:16px 0;border:1px solid var(--glass-line);border-radius:var(--r-sm);
+}
+.demo-patient span{display:block;color:var(--dust)}
+.evidence-demo fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.evidence-demo legend{margin-bottom:8px}
+.evidence-demo label{
+  display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;
+  border:1px solid var(--glass-line);border-radius:var(--r-sm);cursor:pointer;
+}
+.evidence-demo input{accent-color:var(--beam)}
+.evidence-demo label:has(:checked){border-color:var(--beam-hot)}
+.evidence-demo .demo-result{color:var(--paper);margin:12px 0}
+.demo-history h3{margin-bottom:8px}
+.contact-actions,.profile-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0}
+.profile-actions a,.profile-projects a{text-decoration:underline;text-underline-offset:4px}
+.profile-projects{list-style:none;display:grid;gap:16px}
+.profile-projects h3{font-size:17px;margin-bottom:5px}
+@media (max-width:640px){.evidence-steps{grid-template-columns:1fr}}
+@media print{
+  html:has(.professional-profile) body{background:#fff;color:#111}
+  html:has(.professional-profile) .professional-profile{max-width:none;padding:0}
+  html:has(.professional-profile) .professional-profile p{color:#333}
+  html:has(.professional-profile) :is(.atmosphere,.grain,.ai-widget,.cursor-ring,.cursor-dot,.back,.print-profile){display:none!important}
+}
+.evidence-image{position:relative}
+.evidence-marker{
+  position:absolute;display:grid;place-items:center;width:24px;height:24px;transform:translate(-50%,-50%);
+  border:1px solid var(--paper);border-radius:50%;background:var(--plate);color:var(--paper);
+  font:600 12px/1 var(--mono);
+}
+.evidence-marker-login{left:87%;top:8%}
+.evidence-marker-signup{left:17%;top:64%}
+.evidence-figure ol,.demo-transcript ol{padding-left:22px}
+.demo-video{display:block;width:min(100%,680px);aspect-ratio:768/740;background:#0B0A14;border-radius:var(--r-md)}
+.demo-transcript{margin-top:14px;color:var(--dust)}
+.demo-transcript summary{cursor:pointer;color:var(--paper)}
+.demo-transcript ol{margin-top:10px}

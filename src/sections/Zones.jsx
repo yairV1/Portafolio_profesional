@@ -6,6 +6,8 @@ import { LanyardAnchor, GuideAnchor } from '../components/Lazy3D'
 import { nyxSay } from '../lib/nyxEvents'
 import { identity, perfil, capacidades, expedientes, fueraDeHorario, contacto, zones } from '../data/content'
 
+const featuredCase = expedientes.find((project) => project.slug === 'sistema-escolar')
+
 function Tag({ i }) {
   const z = zones[i]
   return (
@@ -92,6 +94,11 @@ export function Z01() {
             </Link>
             <a className="btn btn-ghost" href="#z06" data-cursor>Contacto</a>
           </motion.div>
+
+          <Link className="hero-case" to={featuredCase.evidencia.ruta}>
+            <span><small>Caso de estudio</small><strong>{featuredCase.nombre}</strong></span>
+            <span aria-hidden="true">↗</span>
+          </Link>
 
           <motion.div
             className="stack-strip"
@@ -235,6 +242,13 @@ export function FileCard({ p, onOpen, featured = false }) {
             <span key={s}>{s}</span>
           ))}
         </div>
+        {(p.evidencia || (p.repo && p.repo !== '#') || (p.demo && p.demo !== '#')) && (
+          <ul className="file-evidence" aria-label="Material disponible">
+            {p.evidencia && <li>{p.evidencia.etiqueta}</li>}
+            {p.repo && p.repo !== '#' && <li>Código público</li>}
+            {p.demo && p.demo !== '#' && <li>Demo en vivo</li>}
+          </ul>
+        )}
         <span className="file-open">
           Abrir expediente <i>↗</i>
         </span>
@@ -350,6 +364,11 @@ export function Z06() {
           </Reveal>
 
           <Reveal from="up" delay={0.12}>
+            <div className="contact-actions">
+              <a href={`mailto:${contacto.email}`} className="btn btn-solid">Escribir por correo</a>
+              <Link className="btn btn-ghost" to="/perfil">Perfil profesional</Link>
+              {identity.cv && identity.cv !== '#' && <a className="btn btn-ghost" href={identity.cv}>Descargar CV</a>}
+            </div>
             <ul className="cx">
               <li>
                 <span className="k">Email</span>

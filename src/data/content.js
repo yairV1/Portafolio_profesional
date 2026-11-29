@@ -60,6 +60,7 @@ export const capacidades = [
 export const expedientes = [
   {
     slug: 'sistema-escolar',
+    evidencia: { ruta: '/proyectos/sistema-escolar', etiqueta: 'Caso de estudio' },
     nombre: 'Sistema Escolar',
     anio: '2024',
     estado: 'live',
@@ -86,6 +87,7 @@ export const expedientes = [
   },
   {
     slug: 'vetwilling',
+    evidencia: { ruta: '/proyectos/vetwilling', etiqueta: 'Demo interactiva' },
     nombre: 'VetWilling',
     anio: '2024',
     estado: 'live',

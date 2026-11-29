@@ -190,8 +190,9 @@ export default function Archive() {
               </div>
             </div>
 
-            {(hasLink(open.demo) || hasLink(open.repo)) && (
+            {(open.evidencia || hasLink(open.demo) || hasLink(open.repo)) && (
               <div className="sheet-links">
+                {open.evidencia && <Link className="btn btn-solid" to={open.evidencia.ruta}>{open.evidencia.etiqueta} ↗</Link>}
                 {hasLink(open.demo) && (
                   <a className="btn btn-solid" href={open.demo} target="_blank" rel="noreferrer" data-cursor>
                     Ver demo ↗
